@@ -5,6 +5,7 @@ import satori from "satori";
 import sharp from "sharp";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import { getPostSlug } from "@/utils/getPostPaths";
+import { postFilter } from "@/utils/postFilter";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -12,8 +13,9 @@ export async function getStaticPaths() {
     return [];
   }
 
-  const posts = await getCollection("posts").then(p =>
-    p.filter(({ data }) => !data.draft && !data.ogImage)
+  const posts = await getCollection(
+    "posts",
+    post => postFilter(post) && !post.data.ogImage
   );
 
   return posts.map(post => ({
@@ -62,6 +64,7 @@ export const GET: APIRoute = async ({ props, url }) => {
             props: {
               style: {
                 position: "absolute",
+                boxSizing: "border-box",
                 top: "-1px",
                 right: "-1px",
                 border: "4px solid #000",
@@ -80,6 +83,8 @@ export const GET: APIRoute = async ({ props, url }) => {
             type: "div",
             props: {
               style: {
+                position: "relative",
+                boxSizing: "border-box",
                 border: "4px solid #000",
                 background: "#fefbfb",
                 borderRadius: "4px",
@@ -107,6 +112,7 @@ export const GET: APIRoute = async ({ props, url }) => {
                         style: {
                           fontSize: 72,
                           fontWeight: "bold",
+                          margin: "1rem 0",
                           maxHeight: "84%",
                           overflow: "hidden",
                         },

@@ -1,4 +1,4 @@
-@plugin "@tailwindcss/typography";
+@import "./prose.css";
 
 @layer base {
   /* ===== Override default Tailwind Typography styles ===== */

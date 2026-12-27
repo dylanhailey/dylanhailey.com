@@ -1,18 +1,25 @@
 import kebabcase from "lodash.kebabcase";
-import slugify from "slugify";
 
-const hasNonLatin = (str: string): boolean => /[^\x00-\x7F]/.test(str);
+// Keep existing ASCII URLs, including punctuation that was spelled out.
+const symbolNames: Record<string, string> = {
+  $: "dollar",
+  "%": "percent",
+  "&": "and",
+  "<": "less",
+  ">": "greater",
+  "|": "or",
+};
 
-/**
- * Slugify a string using a hybrid approach:
- * - Latin strings: slugify (e.g. "E2E Testing" → "e2e-testing")
- * - Strings with non-Latin chars: lodash.kebabcase (preserves non-Latin chars)
- */
 export const slugifyStr = (str: string): string => {
-  if (hasNonLatin(str)) {
-    return kebabcase(str);
-  }
-  return slugify(str, { lower: true });
+  if (/[^\x00-\x7F]/.test(str)) return kebabcase(str);
+
+  return str
+    .replace(/[$%&<>|]/g, symbol => symbolNames[symbol])
+    .replace(/[^\w\s*+~.()'"!:@-]/g, "")
+    .replace(/[-\s]+/g, " ")
+    .trim()
+    .replaceAll(" ", "-")
+    .toLowerCase();
 };
 
 export const slugifyAll = (arr: string[]) => arr.map(str => slugifyStr(str));

@@ -21,6 +21,8 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  // Preserve spaces between inline elements in rendered text and the Pagefind index.
+  compressHTML: true,
   integrations: [
     mdx(),
     sitemap({
@@ -57,6 +59,10 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Astro otherwise inlines small modules, which the script policy blocks.
+      assetsInlineLimit: file => (/\.m?js$/.test(file) ? false : undefined),
+    },
   },
   fonts: [
     {

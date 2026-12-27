@@ -42,6 +42,7 @@ export const GET: APIRoute = async context => {
             props: {
               style: {
                 position: "absolute",
+                boxSizing: "border-box",
                 top: "-1px",
                 right: "-1px",
                 border: "4px solid #000",
@@ -60,6 +61,8 @@ export const GET: APIRoute = async context => {
             type: "div",
             props: {
               style: {
+                position: "relative",
+                boxSizing: "border-box",
                 border: "4px solid #000",
                 background: "#fefbfb",
                 borderRadius: "4px",
@@ -98,14 +101,18 @@ export const GET: APIRoute = async context => {
                           {
                             type: "p",
                             props: {
-                              style: { fontSize: 72, fontWeight: "bold" },
+                              style: {
+                                fontSize: 72,
+                                fontWeight: "bold",
+                                margin: "1rem 0",
+                              },
                               children: config.site.title,
                             },
                           },
                           {
                             type: "p",
                             props: {
-                              style: { fontSize: 28 },
+                              style: { fontSize: 28, margin: "1rem 0" },
                               children: config.site.description,
                             },
                           },

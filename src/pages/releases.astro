@@ -30,7 +30,7 @@ const repoCards: RepoInfo[] = await Promise.all(
         headers: { Accept: "application/vnd.github+json" },
       });
       if (!res.ok) {
-        console.warn(`[releases] GitHub API ${res.status} for ${repo}`);
+        process.emitWarning(`[releases] GitHub API ${res.status} for ${repo}`);
         return fallback;
       }
       const data = await res.json();
@@ -40,7 +40,9 @@ const repoCards: RepoInfo[] = await Promise.all(
         language: data.language ?? null,
       };
     } catch (err) {
-      console.warn(`[releases] fetch failed for ${repo}:`, err);
+      process.emitWarning(
+        `[releases] fetch failed for ${repo}: ${String(err)}`
+      );
       return fallback;
     }
   })

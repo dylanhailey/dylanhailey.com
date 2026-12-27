@@ -7,16 +7,22 @@ Built with [Astro](https://astro.build) on the [AstroPaper](https://github.com/s
 ## Development
 
 ```sh
-npm install
+npm ci
 npm run dev      # dev server at localhost:4321
 npm run build    # production build to dist/
 npm run preview  # preview the production build
 ```
 
-Requires Node 22+ (see `.nvmrc`).
+Use Node 24 LTS for development and Cloudflare Pages builds (see `.nvmrc`). Astro requires at least Node 22.23.4.
 
 ## Content
 
 - Posts live in `src/content/posts/` as Markdown with frontmatter; every post declares a `category` (`security | travel | finance | projects`), defined in `src/data/categories.ts`.
 - The Releases page is driven by `src/data/repos.ts`; repo language is fetched from the GitHub API at build time.
 - Site settings (title, socials, features) live in `astro-paper.config.ts`.
+
+## Publishing and security
+
+- Keep private drafts outside this public repository. Setting `draft: true` excludes a post from the site, but anyone can read committed source files.
+- Use bundled scripts to comply with the policy in `public/_headers`. The production build checks the emitted script tags and opts them out of Cloudflare Rocket Loader.
+- Dependabot checks npm and GitHub Actions weekly. Review updates before merging. On public repositories, GitHub Actions runs lint, a production build, and a lockfile audit that fails on critical advisories. Pull requests also check for new high or critical findings.
