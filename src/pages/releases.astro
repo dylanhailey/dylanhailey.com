@@ -62,42 +62,36 @@ const repoCards: RepoInfo[] = await Promise.all(
     pageDesc="Open-source projects and tools I've released."
     searchable={repoCards.length > 0}
   >
-    {
-      repoCards.length === 0 && (
-        <p class="text-muted-foreground">
-          Nothing published yet. Releases will show up here soon.
-        </p>
-      )
-    }
+    {repoCards.length === 0 && <p class="text-muted-foreground">
+      Nothing published yet. Releases will show up here soon.
+    </p>}
     <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      {
-        repoCards.map(repo => (
-          <li class="border-border bg-muted/30 hover:border-accent/60 rounded-lg border p-5 transition-colors">
-            <a
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class:list={[
-                "text-accent inline-block text-lg font-medium",
-                "decoration-dashed underline-offset-4 hover:underline",
-                "focus-visible:no-underline focus-visible:underline-offset-0",
-              ]}
-            >
-              <h2>{repo.name}</h2>
-            </a>
-            <p class="mt-2 text-sm">{repo.blurb}</p>
-            {repo.language && (
-              <p class="text-muted-foreground mt-4 flex items-center gap-1.5 text-sm">
-                <span
-                  class="bg-accent inline-block size-2.5 rounded-full"
-                  aria-hidden="true"
-                />
-                {repo.language}
-              </p>
-            )}
-          </li>
-        ))
-      }
+      {repoCards.map(repo => <li
+        class="border-border bg-muted/30 hover:border-accent/60 rounded-lg border p-5 transition-colors"
+      >
+        <a
+          href={repo.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[
+            "text-accent inline-block text-lg font-medium",
+            "decoration-dashed underline-offset-4 hover:underline",
+            "focus-visible:no-underline focus-visible:underline-offset-0",
+          ]}
+        >
+          <h2>{repo.name}</h2>
+        </a>
+        <p class="mt-2 text-sm">{repo.blurb}</p>
+        {repo.language && <p
+          class="text-muted-foreground mt-4 flex items-center gap-1.5 text-sm"
+        >
+          <span
+            class="bg-accent inline-block size-2.5 rounded-full"
+            aria-hidden="true"
+          />
+          {repo.language}
+        </p>}
+      </li>)}
     </ul>
   </Main>
 

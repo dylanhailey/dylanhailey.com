@@ -87,14 +87,9 @@ const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
     <!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) -->
     <slot name="head" />
 
-    {
-      site.googleVerification && (
-        <meta
-          name="google-site-verification"
-          content={site.googleVerification}
-        />
-      )
-    }
+    {site.googleVerification && (
+      <meta name="google-site-verification" content={site.googleVerification} />
+    )}
 
     <!-- Apply the saved theme synchronously before the first paint. -->
     <script is:inline data-cfasync="false" src={initialTheme}></script>

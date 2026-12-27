@@ -1,4 +1,9 @@
-export const CATEGORIES = ["security", "travel", "finance", "projects"] as const;
+export const CATEGORIES = [
+  "security",
+  "travel",
+  "finance",
+  "projects",
+] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 
@@ -22,7 +27,8 @@ export const CATEGORY_META: Record<Category, CategoryMeta> = {
   },
   finance: {
     label: "Finance",
-    description: "Personal finance tips — points, miles, and getting the most value.",
+    description:
+      "Personal finance tips — points, miles, and getting the most value.",
     chip: "border-amber-600/40 bg-amber-500/10 text-amber-700 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-300",
   },
   projects: {

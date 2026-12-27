@@ -32,26 +32,24 @@ const counts = Object.fromEntries(
 
   <Main pageTitle="Categories" pageDesc="Browse posts by topic." searchable>
     <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      {
-        CATEGORIES.map(category => (
-          <li class="border-border bg-muted/30 hover:border-accent/60 rounded-lg border p-5 transition-colors">
-            <a
-              href={getRelativeLocaleUrl(locale, `categories/${category}`)}
-              class:list={[
-                "text-accent inline-block text-lg font-medium",
-                "decoration-dashed underline-offset-4 hover:underline",
-                "focus-visible:no-underline focus-visible:underline-offset-0",
-              ]}
-            >
-              <h2>{CATEGORY_META[category].label}</h2>
-            </a>
-            <p class="mt-2 text-sm">{CATEGORY_META[category].description}</p>
-            <p class="text-muted-foreground mt-4 text-sm">
-              {counts[category]} {counts[category] === 1 ? "post" : "posts"}
-            </p>
-          </li>
-        ))
-      }
+      {CATEGORIES.map(category => <li
+        class="border-border bg-muted/30 hover:border-accent/60 rounded-lg border p-5 transition-colors"
+      >
+        <a
+          href={getRelativeLocaleUrl(locale, `categories/${category}`)}
+          class:list={[
+            "text-accent inline-block text-lg font-medium",
+            "decoration-dashed underline-offset-4 hover:underline",
+            "focus-visible:no-underline focus-visible:underline-offset-0",
+          ]}
+        >
+          <h2>{CATEGORY_META[category].label}</h2>
+        </a>
+        <p class="mt-2 text-sm">{CATEGORY_META[category].description}</p>
+        <p class="text-muted-foreground mt-4 text-sm">
+          {counts[category]} {counts[category] === 1 ? "post" : "posts"}
+        </p>
+      </li>)}
     </ul>
   </Main>
 

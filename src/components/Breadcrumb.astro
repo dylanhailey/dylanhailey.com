@@ -41,7 +41,6 @@ if (breadcrumbList[0] === "posts") {
     `${t.nav.posts} (${t.pagination.page.toLowerCase()} ${breadcrumbList[1] || 1})`
   );
 }
-
 ---
 
 <nav class="app-layout mt-8 mb-1" aria-label="breadcrumb">
@@ -54,32 +53,28 @@ if (breadcrumbList[0] === "posts") {
       </a>
       <span aria-hidden="true" class="opacity-80">&raquo;</span>
     </li>
-    {
-      breadcrumbList.map((breadcrumb, index) =>
-        index + 1 === breadcrumbList.length ? (
-          <li>
-            <span
-              class:list={["capitalize opacity-75", { lowercase: index > 0 }]}
-              aria-current="page"
-            >
-              {/* make the last part lowercase in Home > Tags > some-tag */}
-              {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
-            </span>
-          </li>
-        ) : (
-          <li>
-            <a
-              href={getRelativeLocaleUrl(locale, breadcrumb)}
-              class="capitalize opacity-70"
-            >
-              {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
-            </a>
-            <span aria-hidden="true" class="opacity-70">
-              &raquo;
-            </span>
-          </li>
-        )
+    {breadcrumbList.map((breadcrumb, index) =>
+      index + 1 === breadcrumbList.length ? (
+        <li>
+          <span
+            class:list={["capitalize opacity-75", { lowercase: index > 0 }]}
+            aria-current="page"
+          >
+            {/* make the last part lowercase in Home > Tags > some-tag */}
+            {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
+          </span>
+        </li>
+      ) : (
+        <li>
+          <a
+            href={getRelativeLocaleUrl(locale, breadcrumb)}
+            class="capitalize opacity-70"
+          >
+            {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
+          </a>
+          <span aria-hidden="true" class="opacity-70"> &raquo; </span>
+        </li>
       )
-    }
+    )}
   </ul>
 </nav>
