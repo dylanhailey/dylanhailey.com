@@ -60,6 +60,7 @@ const repoCards: RepoInfo[] = await Promise.all(
   <Main
     pageTitle="Releases"
     pageDesc="Open-source projects and tools I've released."
+    searchable={repoCards.length > 0}
   >
     {
       repoCards.length === 0 && (

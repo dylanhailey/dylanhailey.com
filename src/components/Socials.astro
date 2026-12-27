@@ -26,7 +26,12 @@ const items = await Promise.all(
   {
     items.map(({ url, title, Icon }) =>
       Icon ? (
-        <LinkButton href={url} class="p-2 hover:rotate-6 sm:p-1" title={title}>
+        <LinkButton
+          href={url}
+          data-contact-email={url.startsWith("mailto:") || undefined}
+          class="p-2 hover:rotate-6 sm:p-1"
+          title={title}
+        >
           <Icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
           <span class="sr-only">{title}</span>
         </LinkButton>
@@ -34,3 +39,19 @@ const items = await Promise.all(
     )
   }
 </div>
+
+<script>
+  // Cloudflare decodes the contact link on the initial load. Astro can swap
+  // in fresh, still-obfuscated links without running that decoder again.
+  document.addEventListener("astro:before-swap", event => {
+    const contact = document.querySelector<HTMLAnchorElement>(
+      'a[data-contact-email][href^="mailto:"]'
+    );
+    if (!contact) return;
+
+    const incoming = event.newDocument.querySelectorAll<HTMLAnchorElement>(
+      'a[data-contact-email][href^="/cdn-cgi/l/email-protection#"]'
+    );
+    for (const link of incoming) link.href = contact.href;
+  });
+</script>

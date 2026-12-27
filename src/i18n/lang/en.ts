@@ -45,6 +45,7 @@ export default {
 
     postsTitle: "Posts",
     postsDesc: "All the articles I've posted.",
+    noPosts: "No posts published yet.",
 
     archivesTitle: "Archives",
     archivesDesc: "All the articles I've archived.",
@@ -57,6 +58,8 @@ export default {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     toggleTheme: "Toggle theme",
+    switchToLight: "Switch to light mode",
+    switchToDark: "Switch to dark mode",
     searchPlaceholder: "Search posts...",
     noResults: "No results found",
     goToPreviousPage: "Go to previous page",

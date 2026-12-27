@@ -32,16 +32,18 @@ const sortedPosts = getSortedPosts(posts);
 
   <Breadcrumb />
 
-  <Main pageTitle={meta.label} pageDesc={meta.description}>
+  <Main pageTitle={meta.label} pageDesc={meta.description} searchable>
     {
       sortedPosts.length > 0 ? (
-        <ul>
+        <ul data-pagefind-ignore>
           {sortedPosts.map(data => (
             <Card {...data} />
           ))}
         </ul>
       ) : (
-        <p class="text-muted-foreground">Nothing here yet — check back soon.</p>
+        <p data-pagefind-ignore class="text-muted-foreground">
+          Nothing here yet — check back soon.
+        </p>
       )
     }
   </Main>

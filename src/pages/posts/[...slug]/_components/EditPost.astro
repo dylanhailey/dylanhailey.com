@@ -23,6 +23,7 @@ const t = useTranslations(Astro.currentLocale);
   showEditPost && (
     <a
       href={href}
+      data-pagefind-ignore
       target="_blank"
       rel="noopener noreferrer"
       class:list={[

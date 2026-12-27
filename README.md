@@ -10,6 +10,7 @@ Built with [Astro](https://astro.build) on the [AstroPaper](https://github.com/s
 npm ci
 npm run dev      # dev server at localhost:4321
 npm run build    # production build to dist/
+npm run test:site # desktop and mobile checks against dist/ using Chrome
 npm run preview  # preview the production build
 ```
 
@@ -25,4 +26,5 @@ Use Node 24 LTS for development and Cloudflare Pages builds (see `.nvmrc`). Astr
 
 - Keep private drafts outside this public repository. Setting `draft: true` excludes a post from the site, but anyone can read committed source files.
 - Use bundled scripts to comply with the policy in `public/_headers`. The production build checks the emitted script tags and opts them out of Cloudflare Rocket Loader.
-- Dependabot checks npm and GitHub Actions weekly. Review updates before merging. On public repositories, GitHub Actions runs lint, a production build, and a lockfile audit that fails on critical advisories. Pull requests also check for new high or critical findings.
+- Dependabot checks npm and GitHub Actions weekly. Review updates before merging. On public repositories, GitHub Actions runs lint, a production build, browser tests, and a lockfile audit that fails on critical advisories. Pull requests also check for new high or critical findings.
+- The browser tests use an installed Google Chrome and block external requests. Run `npm run test:site -- --live` after deployment to repeat them on the public domain, including Cloudflare's email handling.

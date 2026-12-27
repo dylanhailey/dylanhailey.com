@@ -43,6 +43,7 @@ export interface UIStrings {
 
     postsTitle: string;
     postsDesc: string;
+    noPosts: string;
 
     archivesTitle: string;
     archivesDesc: string;
@@ -55,6 +56,8 @@ export interface UIStrings {
     openMenu: string;
     closeMenu: string;
     toggleTheme: string;
+    switchToLight: string;
+    switchToDark: string;
     searchPlaceholder: string;
     noResults: string;
     goToPreviousPage: string;

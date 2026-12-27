@@ -45,3 +45,5 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run lint
       - run: npm run build
+      - name: Check desktop and mobile in Chrome
+        run: npm run test:site
